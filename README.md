@@ -1,2 +1,7 @@
-# ato-detection-playbook
-just a small personal repo with synthetic auth logs and a few detection rules for login defense / ATO stuff.
+```text
+    ____  ___    __  _____ 
+   / __ )/   |  / / / /   |
+  / __  / /| | / /_/ / /| |
+ / /_/ / ___ |/ __  / ___ |
+/_____/_/  |_/_/ /_/_/  |_|
+       b 4 h 4  ::  ato-detection-playbook

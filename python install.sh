@@ -1,0 +1,1 @@
+python3 sample_logs/generate_auth_logs.py

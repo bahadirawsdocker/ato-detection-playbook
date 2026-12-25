@@ -1,0 +1,24 @@
+title: New Device Followed by High-Risk Action
+status: experimental
+description: unseen device id logs in and immediately hits a sensitive endpoint like adding a payee
+author: baha
+tags:
+  - attack.initial_access
+  - attack.t1078
+logsource:
+  category: authentication
+detection:
+  selection_login:
+    action: login
+    status: success
+  selection_risky:
+    action:
+      - wire_add_payee
+      - change_email
+      - disable_mfa
+  condition: selection_login near selection_risky by user, device_id within 15m
+falsepositives:
+  - brand new phone upgrades where the user immediately updates settings
+level: high
+# splunk equivalent:
+# index=auth (action=login status=success) OR action IN ("wire_add_payee","change_email","disable_mfa") | transaction user device_id maxspan=15m | where mvcount(action)>1

@@ -1,0 +1,21 @@
+title: OTP / MFA Retry Spike
+status: experimental
+description: too many failed mfa prompts in a short window for the same user
+author: baha
+tags:
+  - attack.credential_access
+  - attack.t1621
+logsource:
+  category: authentication
+detection:
+  selection:
+    action: mfa_verify
+    status: failure
+  timeframe: 10m
+  condition: selection | count() by user >= 6
+falsepositives:
+  - user fat-fingering sms/totp codes
+  - delayed sms delivery causing repeated clicks
+level: medium
+# splunk equivalent:
+# index=auth action=mfa_verify status=failure | bin _time span=10m | stats count by _time, user, src_ip | where count>=6
